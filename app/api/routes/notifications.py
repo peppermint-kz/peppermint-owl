@@ -1,4 +1,5 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, status
+
 from api.schemas.notification import NotificationRequest
 
 router = APIRouter()
@@ -8,11 +9,9 @@ router = APIRouter()
 async def create_notification(
         notification: NotificationRequest
 ):
-
     # 1. Сохранение уведомления в БД
     # 2. Отправка через очередь
     # 3. Логирование
-
 
     # Возвращаем подтверждение
     return {
